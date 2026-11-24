@@ -1,0 +1,13 @@
+ORG 00h
+	MOV a ,#05H
+	AJMP TOPLA 
+	MOV 31H, A 
+	MOV A , #10H
+	AJMP TOPLA 
+	MOV 32H , A 
+	SJMP $ 
+		
+		TOPLA:
+		ADD A , #03H
+		RET 
+	END

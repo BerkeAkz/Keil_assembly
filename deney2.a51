@@ -1,0 +1,13 @@
+ORG 00H
+	AGAIN: MOV P0,#0FFH
+	LOOP: MOV A,P0
+	      CJNE A,#0FFH,DAT
+		  SJMP LOOP
+	DAT: ACALL MULTI
+	     SJMP AGAIN
+		 
+	MULTI: MOV B,#100
+	       MUL AB
+		   MOV P1,A
+		   RET 
+		   END
