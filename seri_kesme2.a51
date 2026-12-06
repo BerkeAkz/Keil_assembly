@@ -1,0 +1,33 @@
+ORG 0000h
+	LJMP BASLA
+	
+	ORG 0023H
+		LJMP KESME
+		
+	ORG 0030H
+	
+	BASLA:
+	MOV TMOD,#20H
+	MOV TH1,#0FDH
+	
+	MOV SCON,#50H
+	
+	SETB EA
+	SETB ES
+	
+	SETB TR1
+	
+	ANADONGU:
+	SJMP ANADONGU
+	
+	KESME:
+	       JNB RI,GONDERME_BITI
+		   MOV A,SBUF
+		   CLR RI
+		   MOV P1,A
+		   MOV SBUF,A
+		   RETI
+		   GONDERME_BITI:
+		                  CLR TI
+						  RETI
+	END

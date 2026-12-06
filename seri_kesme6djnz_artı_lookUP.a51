@@ -1,0 +1,64 @@
+ORG 0000H
+    LJMP BASLA
+
+ORG 0023H
+    LJMP KESME
+
+ORG 0030H
+BASLA:
+    MOV TMOD, #20H             
+    MOV TH1,  #0FDH            
+    MOV SCON, #50H             
+    
+    SETB EA                     
+    SETB ES                   
+    SETB TR1
+
+KESME:
+
+JNB RI,GONDERME_BITI
+    MOV A,SBUF
+	CLR RI
+	
+	CJNE A,#'S',R_KONTROL
+	MOV A, P1
+	MOV SBUF,A
+	RETI
+	
+	R_KONTROL: CJNE A,#'R',CIKIS
+    MOV P1,#00H
+	MOV DPTR,#MESAJ_SIFIR
+	ACALL METIN_GOSTER
+	RETI
+	
+	CIKIS:RETI	
+	
+GONDERME_BITI:
+CLR TI
+RETI
+
+METIN_GOSTER:
+CLR ES
+
+HARF_DONGUSU:
+CLR A
+MOVC A,@A+DPTR
+JZ METIN_BITTI
+
+MOV SBUF,A
+BEKLE:
+JNB TI,BEKLE
+    CLR TI
+	INC A
+	SJMP HARF_DONGUSU
+	
+	METIN_BITTI:
+	SETB ES
+	RET 
+	
+ORG 0200H
+MESAJ_SIFIR:
+    DB 'S', 'I', 'F', 'I', 'R', 'L', 'A', 'N', 'D', 'I', 0DH, 0AH, 0
+
+END
+	
